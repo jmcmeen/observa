@@ -7,7 +7,7 @@ A Dockerized platform for hosting and exploring [iNaturalist Open Data](https://
 ## Prerequisites
 
 - [Docker](https://docs.docker.com/get-docker/) and Docker Compose v2+
-- ~50 GB of free disk space (for downloaded CSVs and database storage)
+- About 300 GB of free disk space for the first import and about 450 GB for later ones (downloads, decompressed CSVs and the database; see [Disk space](#disk-space))
 - 16 GB+ RAM recommended (PostgreSQL is tuned for analytical workloads)
 
 ## Quick Start
@@ -41,7 +41,7 @@ A Dockerized platform for hosting and exploring [iNaturalist Open Data](https://
 
 3. **Run the initial import**
 
-   The first import must be triggered manually. This downloads ~10 GB of compressed data from S3 and loads it into the database. It will take a while depending on your connection and hardware.
+   The first import must be triggered manually. This downloads about 35 GB of compressed data from S3 (November 2026 release; the files grow every month) and loads it into the database. It will take a while depending on your connection and hardware. Check that you have the free disk space described under [Disk space](#disk-space) first.
 
    ```bash
    docker compose run --rm --entrypoint /import.sh importer
@@ -171,6 +171,30 @@ To check import logs:
 docker compose exec postgres psql -U observa -d inaturalist \
   -c "SELECT * FROM import_log ORDER BY id DESC LIMIT 5;"
 ```
+
+### Disk space
+
+The iNaturalist files grow with every monthly release, so the figures below are for the November 2026 release. Check the current compressed sizes before you import:
+
+```bash
+for f in observations photos taxa observers; do
+  printf '%-20s ' "$f.csv.gz"
+  curl -sI "https://inaturalist-open-data.s3.amazonaws.com/$f.csv.gz" | awk 'tolower($1) == "content-length:" { printf "%.2f GB\n", $2 / 1e9 }'
+done
+```
+
+In November 2026 that gave observations 13.9 GB, photos 21.5 GB, taxa 0.04 GB and observers 0.02 GB: about 35 GB in all. An import uses space in four places:
+
+| What | Where | Size (Nov 2026) | How long |
+| --- | --- | --- | --- |
+| Compressed downloads | `import_cache` volume | ~35 GB | Kept between imports, so a file that hasn't changed isn't downloaded again |
+| Decompressed CSVs | importer container | ~95 GB (about 2.6 times the compressed size) | Written at the start of each import and deleted when it ends |
+| Database | `pgdata` volume | ~140 GB (observations ~72 GB and photos ~63 GB, each with its indexes) | Permanent |
+| New tables being loaded | `pgdata` volume | Up to the size of the database again, plus a temporary copy of the photos table (~45 GB) while duplicate photo IDs are removed | Until the swap at the end of each import |
+
+So plan for about 175 GB once Observa is running (database plus download cache), about 300 GB free during the first import, and about 450 GB during later imports, because the live tables stay in place until the new ones are swapped in. Backups need room of their own (see [Database Backup](#database-backup)). Docker keeps volumes and container files under its data directory (`/var/lib/docker` on Linux), so that is the disk that needs the space. For a rough figure for a newer release, scale these by the change in the compressed sizes.
+
+The database and CSV sizes are estimates, made by loading the first 300 MB of each compressed file into PostGIS with the importer's indexes and scaling up to the full files.
 
 ## Health Endpoint
 
