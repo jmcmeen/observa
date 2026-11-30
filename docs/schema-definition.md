@@ -154,7 +154,7 @@ WHERE (('/' || COALESCE(t.ancestry, '') || '/') LIKE '%/' || :target_id || '/%'
        OR t.taxon_id = :target_id)
 ```
 
-The naive `t.ancestry LIKE '%/X/%'` pattern (used in some older Observa dashboards) **misses direct children** whose ancestry ends in `/X` with no trailing slash. Prefer the wrapped form.
+The naive `t.ancestry LIKE '%/X/%'` pattern **misses direct children** whose ancestry ends in `/X` with no trailing slash. Prefer the wrapped form.
 
 ### Useful iNaturalist taxon IDs
 
