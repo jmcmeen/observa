@@ -9,7 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- **The README's disk space figures match today's data.** The first import downloads about 35 GB (it said 10 GB), and the import needs about 300 GB free the first time and about 450 GB later (it said 50 GB). A new Disk space section shows how to check the current file sizes and where the space goes: the download cache, the decompressed CSVs, the database (about 140 GB) and the tables loaded during an import. The database size in `docs/troubleshooting.md` is updated to match.
+- **The README's disk space figures match today's data.** The first import downloads about 35 GB (it said 10 GB), and the import needs about 320 GB free the first time and about 460 GB later (it said 50 GB). A new Disk space section shows how to check the current file sizes and where the space goes: the download cache, the decompressed CSVs, the database (about 140 GB) and the tables loaded during an import. CONTRIBUTING and the docs pages give the same download, disk and row-count figures.
+
+## [0.2.13] - 2026-11-30
+
+### Fixed
+
+- **Regional Explorer includes direct children of the chosen taxon.** Its 11 panel queries still used the old `t.ancestry LIKE '%/X/%'` filter, which left out taxa whose ancestry ends in the chosen ID (its direct children, such as the orders of a chosen class) and, for a taxon at the start of the ancestry string such as Life (48460), every descendant. They now use the wrapped-delimiter filter the other dashboards use, so a taxon matches itself, its direct children and all deeper descendants.
+- The frog filter example in `docs/custom-dashboards.md` uses the same wrapped-delimiter filter.
 
 ## [0.2.11] - 2026-11-14
 
@@ -243,7 +250,8 @@ Initial release of Observa, a Dockerized platform for hosting and exploring iNat
 - `import.sh` refactored into named functions (`download_files`, `validate_files`, `load_staging`, `swap_tables`, `refresh_views`).
 - Alerting contact points provisioned via `contact-points.yml` with environment variable support.
 
-[Unreleased]: https://github.com/jmcmeen/observa/compare/v0.2.11...HEAD
+[Unreleased]: https://github.com/jmcmeen/observa/compare/v0.2.13...HEAD
+[0.2.13]: https://github.com/jmcmeen/observa/compare/v0.2.12...v0.2.13
 [0.2.11]: https://github.com/jmcmeen/observa/compare/v0.2.10...v0.2.11
 [0.2.9]: https://github.com/jmcmeen/observa/compare/v0.2.8...v0.2.9
 [0.2.8]: https://github.com/jmcmeen/observa/compare/v0.2.7...v0.2.8
