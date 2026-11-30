@@ -29,7 +29,7 @@ Good first issues are tagged `good first issue` on GitHub. Dashboard contributio
 ### Prerequisites
 
 - Docker and Docker Compose v2+
-- ~50 GB free disk space (full dataset) or ~2 GB (test harness only)
+- ~320 GB free disk space for the full dataset (see [Disk space](README.md#disk-space)) or ~2 GB (test harness only)
 - 16 GB RAM recommended for the full dataset; 4 GB is enough for the test harness
 
 ### First-time setup
@@ -52,7 +52,7 @@ The importer will refuse to start if any password is still `changeme`.
 
 ### Working with synthetic data (recommended for development)
 
-You almost never need to download the full ~10 GB iNaturalist dataset to develop against Observa. The test harness seeds 100K synthetic observations, refreshes materialized views, and runs API smoke tests in under a minute:
+You almost never need to download the full ~35 GB iNaturalist dataset to develop against Observa. The test harness seeds 100K synthetic observations, refreshes materialized views, and runs API smoke tests in under a minute:
 
 ```bash
 ./scripts/test-local.sh
@@ -68,7 +68,7 @@ If you specifically need to test against the real dataset (e.g., reproducing a p
 docker compose run --rm --entrypoint /import.sh importer
 ```
 
-The first import takes 30–60 minutes and downloads ~10 GB. Subsequent runs are cached via S3 ETags and skip when upstream is unchanged.
+The first import takes 30–60 minutes and downloads ~35 GB. Subsequent runs are cached via S3 ETags and skip when upstream is unchanged.
 
 ## Running tests and linters
 

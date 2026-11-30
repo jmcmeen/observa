@@ -29,7 +29,7 @@ Core table — one row per iNaturalist observation.
 | `anomaly_score` | `double precision` | iNat model score |
 | `geom` | `geometry(Point, 4326)` | **Generated stored** from `longitude`/`latitude`; NULL if either coordinate is NULL |
 
-Approx. row count: ~233M.
+Approx. row count: ~310M.
 
 ### `taxa`
 Taxonomic information for every taxon referenced by observations.
@@ -63,7 +63,7 @@ Photo metadata (no image bytes).
 | `height` | `smallint` | px |
 | `position` | `smallint` | Display order; 0 = primary |
 
-Approx. row count: ~350M.
+Approx. row count: ~506M.
 
 ### `observers`
 

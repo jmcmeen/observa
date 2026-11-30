@@ -223,5 +223,5 @@ Valid tables: `observations`, `photos`, `taxa`, `observers`.
 - **Start with materialized views** if you need aggregated data — they're small and fast to export.
 - **Use `select` in PostgREST** to limit columns. Fewer columns = smaller files and faster exports.
 - **Use `psql \COPY` for joins** — PostgREST queries single tables/views. If you need data from multiple tables in one CSV, use SQL.
-- **Watch memory on full-table exports** — the observations table has ~310M rows. Export in batches or add filters to avoid running out of memory or disk.
+- **Watch memory on full-table exports**: the observations table has ~310M rows. Export in batches or add filters to avoid running out of memory or disk.
 - **Tab-separated output** is supported by `psql \COPY` if your downstream tool prefers TSV: replace `FORMAT csv` with `FORMAT csv, DELIMITER E'\t'`.
