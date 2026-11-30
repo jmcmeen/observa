@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Regional Explorer includes direct children of the chosen taxon.** Its 11 panel queries still used the old `t.ancestry LIKE '%/X/%'` filter, which left out taxa whose ancestry ends in the chosen ID (its direct children, such as the orders of a chosen class) and, for a taxon at the start of the ancestry string such as Life (48460), every descendant. They now use the wrapped-delimiter filter the other dashboards use, so a taxon matches itself, its direct children and all deeper descendants.
+- The frog filter example in `docs/custom-dashboards.md` uses the same wrapped-delimiter filter.
+
 ## [0.2.11] - 2026-11-14
 
 ### Changed
