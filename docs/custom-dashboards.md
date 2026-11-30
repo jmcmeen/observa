@@ -175,7 +175,7 @@ To filter a dashboard to a specific taxonomic group, use the `ancestry` column i
 SELECT o.observed_on, o.latitude, o.longitude, t.name
 FROM observations o
 JOIN taxa t ON o.taxon_id = t.taxon_id
-WHERE (t.ancestry LIKE '%/20979/%' OR t.taxon_id = 20979)
+WHERE (('/' || COALESCE(t.ancestry, '') || '/') LIKE '%/20979/%' OR t.taxon_id = 20979)
   AND o.quality_grade = 'research'
 ```
 
