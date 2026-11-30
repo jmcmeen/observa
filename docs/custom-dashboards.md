@@ -250,7 +250,7 @@ Provisioned dashboards are automatically loaded on startup. Edits made in the Gr
 ## Query performance tips
 
 - **Use materialized views** for global metrics — they're orders of magnitude faster than querying the base tables.
-- **Always add `LIMIT`** to geomap and table panels. The observations table has ~200M rows.
+- **Always add `LIMIT`** to geomap and table panels. The observations table has ~310M rows.
 - **Filter by `quality_grade`** early — it reduces the working set significantly.
 - **Use composite indexes** — Queries filtering on `(taxon_id, quality_grade)` or `(observed_on, taxon_id)` hit dedicated indexes.
 - **Avoid `SELECT *`** — Select only the columns you need, especially for large tables.

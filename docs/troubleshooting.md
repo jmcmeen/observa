@@ -25,7 +25,7 @@ docker compose exec postgres psql -U observa -d inaturalist -c \
 **Common causes:**
 
 - **S3 download stalled** — The `--cli-read-timeout 300` flag should prevent this, but network issues can still cause hangs. Check if the container is consuming bandwidth.
-- **Staging table loading** — Loading ~200M observations takes time. The `load_staging` phase is normally the longest step.
+- **Staging table loading** — Loading ~310M observations takes time. The `load_staging` phase is normally the longest step.
 - **Container was killed** — If the container was stopped mid-import (`docker compose down`, OOM kill, host reboot), the `import_log` row stays as `running` and the lock file persists.
 
 **Fix:**
@@ -307,4 +307,4 @@ docker compose exec postgres psql -U observa -d inaturalist -c \
 - Remove old backups (see above)
 - Clear the import cache: `docker volume rm observa_import_cache`
 - Prune unused Docker images: `docker image prune`
-- The database itself requires ~40-50 GB — this is not reducible without dropping tables
+- The database itself needs about 140 GB (November 2026 release; see [Disk space](../README.md#disk-space) in the README), and that isn't reducible without dropping tables

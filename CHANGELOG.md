@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **The README's disk space figures match today's data.** The first import downloads about 35 GB (it said 10 GB), and the import needs about 320 GB free the first time and about 460 GB later (it said 50 GB). A new Disk space section shows how to check the current file sizes and where the space goes: the download cache, the decompressed CSVs, the database (about 140 GB) and the tables loaded during an import. CONTRIBUTING and the docs pages give the same download, disk and row-count figures.
+
 ## [0.2.13] - 2026-11-30
 
 ### Fixed

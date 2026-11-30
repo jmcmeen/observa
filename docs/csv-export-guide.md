@@ -16,10 +16,10 @@ There are three ways to export data, depending on what you need:
 
 | Table | Key columns | Rows (approx.) |
 |---|---|---|
-| `observations` | `observation_uuid`, `observer_id`, `latitude`, `longitude`, `taxon_id`, `quality_grade`, `observed_on` | ~200M |
+| `observations` | `observation_uuid`, `observer_id`, `latitude`, `longitude`, `taxon_id`, `quality_grade`, `observed_on` | ~310M |
 | `taxa` | `taxon_id`, `name`, `rank`, `ancestry`, `active` | ~1.6M |
 | `observers` | `observer_id`, `login`, `name` | ~3M |
-| `photos` | `photo_id`, `observation_uuid`, `observer_id`, `license`, `extension`, `width`, `height` | ~350M |
+| `photos` | `photo_id`, `observation_uuid`, `observer_id`, `license`, `extension`, `width`, `height` | ~506M |
 
 ### Materialized views (pre-aggregated)
 
@@ -223,5 +223,5 @@ Valid tables: `observations`, `photos`, `taxa`, `observers`.
 - **Start with materialized views** if you need aggregated data — they're small and fast to export.
 - **Use `select` in PostgREST** to limit columns. Fewer columns = smaller files and faster exports.
 - **Use `psql \COPY` for joins** — PostgREST queries single tables/views. If you need data from multiple tables in one CSV, use SQL.
-- **Watch memory on full-table exports** — the observations table has ~200M rows. Export in batches or add filters to avoid running out of memory or disk.
+- **Watch memory on full-table exports**: the observations table has ~310M rows. Export in batches or add filters to avoid running out of memory or disk.
 - **Tab-separated output** is supported by `psql \COPY` if your downstream tool prefers TSV: replace `FORMAT csv` with `FORMAT csv, DELIMITER E'\t'`.
